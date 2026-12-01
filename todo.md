@@ -1,0 +1,44 @@
+# DueFlow — Execution backlog
+
+Baseline 2026-12-01. All implementation tasks pending. Tick only after actual evidence. Priorities P0 = required journey/submission; P1 = optional if time; P2 = future. Clock includes all actual assignment work already done; plan below is a total allocation, not permission to spend an additional 285 minutes. Reduce implementation scope if remaining time is shorter.
+
+## M0 — Research and definition (45 min total target)
+- [ ] P0 Record real elapsed time, exact receipt deadline, confirm Codex/Claude/Antigravity desktop access and local folder. Preserve original user correction.
+- [ ] P0 Verify Innovista portfolio and unrelated-product restriction; verify government evidence, competitors incl. FinFloh, customer directory. Create research/sources.md with dated links, findings, caveats and assumptions.
+- [ ] P0 Assess direct competitor and substitute; finalize segment, offer, biggest failure risk, falsifiable first test. Approve scope baseline or amend decision log.
+
+## M1 — Commercial definition (30 min)
+- [ ] P0 Validate funnel arithmetic, unique leads, price hypothesis, ₹10k allocation, 30-day sequence, decision rules and support cost assumptions.
+- [ ] P0 Outline 3-page recommendation with source links, customer journey, MVP and validation. No fictional interviews/traction.
+
+## M2 — Prototype (75 min total target; cut optional scope first)
+- [ ] P0 Scaffold minimal Next.js/TS app, lock dependencies, .gitignore, .env.example, run commands; log actual versions.
+- [ ] P0 Implement Nordic Yellow landing, local lead form, responsive demo CTA.
+- [ ] P0 Implement synthetic contract fixture, approve terms, event evidence, CSV invoice/receipt import preview and validated apply.
+- [ ] P0 Implement pure reconciliation core, schedule, matched/missing visibility, date/amount flags, receipt allocation, reset/as-of, reviewed draft.
+- [ ] P0 Clerk requested: timebox setup/integration (~15 min within M2 or less if remaining time tight). If blocked, preserve public demo and label auth unavailable; no paid spend. Verify actual login/logout/protection when configured.
+- [ ] P0 Minimal onboarding and exception centre; clear mock labels. Simplified statutory warning if feasible; if deferred report it.
+- [ ] P1 Add promise tracking, report export or small chart only after core working. No fake buttons.
+
+## M3 — Acquisition assets (30 min)
+- [ ] P0 Direct owner WhatsApp message: audience, placement, CTA, qualified reply/demo metric. Draft only.
+- [ ] P0 Accountant referral one-pager: target, channel, CTA, qualified referral/conversion metric. Draft only.
+
+## M4 — Recommendation (45 min)
+- [ ] P0 Produce ≤3-page final business recommendation; evidence vs assumptions, competing solutions, offer/pricing, customer journey, first five customers, budget, five-day build, risk and continue/change/stop thresholds. Verify page count and links.
+
+## M5 — Verification and evidence (30 min)
+- [ ] P0 Run domain tests, build/typecheck, core journey and responsiveness, auth checks if configured. Record exact outcomes and gaps; test matrix in specs.
+- [ ] P0 Capture selected genuine original AI excerpts (including challenge, response and why correction matters); include actual desktop AI session evidence, not only this planning summary.
+- [ ] P0 Review source claims, mock labels, data consistency, clean working folder (no keys, personal records, node_modules, unrelated files). README reproducibility.
+
+## M6 — Recording and submission (30 min)
+- [ ] P0 Five-minute screen walkthrough: 0:00–0:40 problem/evidence; 0:40–1:15 offer; 1:15–2:30 demo; 2:30–3:15 acquisition; 3:15–4:15 desktop AI/folder/correction; 4:15–5:00 risk/next day/time/unfinished scope.
+- [ ] P0 Check accessible links in a signed-out context, recommendation ≤3 pages, folder and recording; submit with original application email. Document blockers. Do not claim submission until performed.
+
+Total target: 285 minutes, 15-minute contingency within maximum 300 minutes. Actual time ledger in memory.md. If time short: remove charts, complex routes, persistence and optional polish, then document limitations; prioritize recommendation, core demo, two assets, original evidence and recording.
+
+## Future pilot only (P2, not assignment execution)
+- Day 1 limited extraction + human approval; Day 2 CSV import and mapping; Day 3 reconciliation; Day 4 exceptions/drafts/onboarding; Day 5 secure isolation, tests and pilot readiness. Review capacity and cut live extraction if needed.
+- Validate legally applicable rules, data privacy/retention, authorised data handling, real payment intent. No live outreach during assignment. After exercise only, and with permission, test 30-day funnel, support effort and paid conversion.
+- Later integrations, OCR, role management, billing, automated notifications, advanced legal review, analytics. Not promised or built.

@@ -1,0 +1,23 @@
+# DueFlow — Decision log
+
+Version 0.1 | Initialized 2026-12-01. Status: USER-REQUESTED = explicit user instruction; PROPOSED = assistant design choice awaiting review; CONSTRAINT = assignment requirement. Supersede with new dated entries, never silently rewrite.
+
+| ID | Status | Decision | Rationale / alternative |
+|---|---|---|---|
+| D001 | CONSTRAINT | Local mock-data demo, zero actual spend, 4–5h | Assignment prioritizes commercial reasoning over production build |
+| D002 | PROPOSED | DueFlow instead of InsureAI | Potential Innovista portfolio overlap; verify official sources, not confirmed disqualification |
+| D003 | USER-REQUESTED | Contract terms determine expected flow; show matched and notify missing | Invoice-only reminder misses obligations and can chase prematurely |
+| D004 | USER-REQUESTED | Clerk login from landing | Complete customer entry journey; do not fake authentication |
+| D005 | USER-REQUESTED | Nordic Yellow landing design | User prefers bright/distinctive palette over Command Center |
+| D006 | PROPOSED | Use Nordic Yellow throughout app, adapting catalog components | Coherent design; Command Center preserved as reference only |
+| D007 | PROPOSED | Next.js/TS single-app architecture; no separate Python backend or vector DB | Time budget, deterministic core and simple local setup |
+| D008 | PROPOSED | Simulated extraction, explicit approval and pure reconciliation | Honest demonstration, auditable numbers; live LLM not needed |
+| D009 | PROPOSED | Isolated public sandbox and optional configured Clerk mode | Evaluator need not create account; missing config does not block demo; no auth bypass |
+| D010 | PROPOSED | ₹999/month assisted offer; seven-day trial, 5 paid in 30 days | Commercial hypothesis, not verified demand |
+| D011 | PROPOSED | Focus on Faridabad engineering job-work | Narrow and identifiable segment; problem prevalence not established |
+| D012 | PROPOSED | Illustrative statutory warning, no legal automation | Legal eligibility/evidence nuances; professional review needed |
+| D013 | PROPOSED | No actual outreach/sending/payment integrations | Assignment rules; controlled demo |
+| D014 | PROPOSED | Prefer explicit mapping and reviewed allocations over fuzzy auto-match | Avoid wrong payment attribution; future automation only after validation |
+| D015 | PROPOSED | Defer persistence if no secure tenant boundary/time | Do not imply production security; sample-only workspace acceptable with disclosure |
+
+For each new decision record date, ID, status, context, alternatives, choice, consequences, acceptance check, and original evidence reference if available. Genuine AI disagreement: user corrected invoice-first design to contract-first. The ledger is retrospective context; original excerpts must be saved separately as required by the assignment.
