@@ -29,3 +29,7 @@ The accepted M0 review confirms Nordic Yellow throughout, real Clerk acceptance,
 ### 2026-12-01 · P2 implementation choice
 
 Use one workspace with clause review, schedule/evidence and records views. Display the post-approval example on the landing page, then start each interactive session with the omitted final clause. Keep source invoice dates and amounts immutable; show confirmed, reasoned corrections separately. Public mode uses browser memory and system fonts.
+
+### 2026-12-02 · Accepted recovery and local inference scope
+
+Keep the single financial workspace and the simulated demo. Require server authorization at each private operation and a live Clerk development identity. Group issues by affected obligation. Introduce one opt-in, loopback-only model workflow for synthetic contractual text after Stage A verification. The model proposes source-cited fields, the reviewer approves them and software alone calculates money, dates and eligibility. Supersedes the earlier assignment exclusion of live extraction. Cloud inference, OCR, legal automation and model-written communications remain outside the build.
