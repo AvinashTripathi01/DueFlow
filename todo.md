@@ -13,8 +13,8 @@ Baseline 2026-12-01. All implementation tasks pending. Tick only after actual ev
 
 ## M2 — Prototype (75 min total target; cut optional scope first)
 - [ ] P0 Scaffold minimal Next.js/TS app, lock dependencies, .gitignore, .env.example, run commands; log actual versions.
-- [ ] P0 Implement Nordic Yellow landing, local lead form, responsive demo CTA.
-- [ ] P0 Implement synthetic contract fixture, approve terms, event evidence, CSV invoice/receipt import preview and validated apply.
+- [x] P0 Implement Nordic Yellow landing, local lead form, responsive demo CTA.
+- [x] P0 Implement synthetic contract fixture, approve terms, event evidence, CSV invoice/receipt import preview and validated apply.
 - [ ] P0 Implement pure reconciliation core, schedule, matched/missing visibility, date/amount flags, receipt allocation, reset/as-of, reviewed draft.
 - [ ] P0 Real Clerk required for acceptance: timebox setup/integration (~15 min within M2 or less if remaining time tight). If blocked, preserve public demo and label auth unavailable; no paid spend. Verify actual login/logout/protection when configured.
 - [ ] P0 Minimal onboarding and exception centre; clear mock labels. Statutory computation deferred by approved scope.
@@ -46,6 +46,6 @@ Total target: 285 minutes, 15-minute contingency within maximum 300 minutes. Act
 ### Application sub-milestones within M2
 
 - [x] P1 · Synthetic fixture, approval, atomic CSV import, reconciliation and focused domain tests.
-- [ ] P2 · Nordic Yellow landing and end-to-end public interface.
+- [x] P2 · Nordic Yellow landing and end-to-end public interface.
 - [ ] P3 · Real Clerk, onboarding and isolation. Completion requires configured synthetic identities.
 - [ ] P4 · Build, type check and exercise critical paths; record outstanding access conditions.

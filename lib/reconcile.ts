@@ -25,6 +25,18 @@ export function linkedTerm(book: Book, invoice: Invoice) {
 export function accountingDate(book: Book, inv: Invoice) {
   return book.reviews.filter(r=>r.target==="invoice:"+inv.id && r.asOf<=book.asOf).at(-1)?.after ?? inv.date;
 }
+export function reviewedAmount(book:Book, inv:Invoice) {
+  const review=book.reviews.filter(r=>r.target==="amount:"+inv.id && r.asOf<=book.asOf).at(-1);
+  return review ? Number(review.after) : inv.amount;
+}
+export function correctAmount(book:Book,id:string,amount:number,note:string):Book {
+  const inv=book.invoices.find(i=>i.id===id);
+  if (!inv || !Number.isSafeInteger(amount) || amount<=0 || !note.trim()) throw Error("Enter a verified amount and source note.");
+  const before=reviewedAmount(book,inv);
+  if (amount===before) throw Error("The reviewed invoice already has this amount.");
+  total(book.invoices.map(i=>i.id===id?amount:reviewedAmount(book,i)));
+  return {...book,reviews:[...book.reviews,{target:"amount:"+id,before:String(before),after:String(amount),note:note.trim(),asOf:book.asOf}]};
+}
 export function correctDate(book: Book, id: string, date: string, note: string):Book {
   day(date);
   const inv=book.invoices.find(i=>i.id===id);
@@ -67,7 +79,7 @@ export function reconcile(book:Book) {
     const due=book.approved && dates.length===term.triggers.length
       ? new Date((Math.max(...dates.map(day))+term.days)*86400000).toISOString().slice(0,10) : "";
     const invoices=book.invoices.filter(i=>linkedTerm(book,i)===term.id);
-    const billed=total(invoices.map(i=>i.amount));
+    const billed=total(invoices.map(i=>reviewedAmount(book,i)));
     const variance=billed-term.amount;
     const match=!invoices.length ? (due ? "Missing record" : "Planned coverage gap")
       : variance>0 ? "Overbilled" : variance<0 ? "Underbilled" : "Matched";

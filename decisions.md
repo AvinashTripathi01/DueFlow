@@ -25,3 +25,7 @@ For each new decision record date, ID, status, context, alternatives, choice, co
 ## 2026-12-01 · P1, approved scope (supersedes proposed D006–D009, D012, D015)
 
 The accepted M0 review confirms Nordic Yellow throughout, real Clerk acceptance, source-clause coverage approval, session-only financial state and a single Next.js application without SQLite. The only persistent account field is onboarding completion. Omitted clause 7.3 is deliberate simulated extraction error; accounting policy AP-01 explains final-invoice coverage. Full invoice values, independently verified submission and confirmed receipt allocations govern collection. Statutory computation is deferred. See ai-evidence/m0-review.md and tests/reconciliation.test.ts.
+
+### 2026-12-01 · P2 implementation choice
+
+Use one workspace with clause review, schedule/evidence and records views. Display the post-approval example on the landing page, then start each interactive session with the omitted final clause. Keep source invoice dates and amounts immutable; show confirmed, reasoned corrections separately. Public mode uses browser memory and system fonts.
