@@ -31,7 +31,7 @@ Discovery (future direct outreach or accountant referral) → landing page → r
 | Capability | Assignment prototype | Five-day pilot MVP | Future |
 |---|---|---|---|
 | Landing/lead capture | working local form, no send | consented pilot lead capture | CRM |
-| Clerk auth/profile/logout | real dev integration if configured; honest fallback | verified auth + workspace isolation | organisation roles |
+| Clerk auth/profile/logout | required real development integration; fail closed without keys | verified auth + workspace isolation | organisation roles |
 | Onboarding | basic mock company | pilot company | richer settings |
 | Contract intake/extraction | sample document + clearly simulated extraction | limited supported text PDFs, schema extraction + review | OCR/multiple versions |
 | Payment obligations | approval, schedule | persisted workflow | complex schedules |
@@ -40,11 +40,11 @@ Discovery (future direct outreach or accountant referral) → landing page → r
 | Notification centre | in-app derived exceptions | in-app persisted review | scheduled alerts |
 | Follow-ups | template, review/copy only | assisted drafts | approved integration |
 | Receipt allocation | explicit sample/CSV matching | manual allocations | bank feed |
-| Statutory | illustrative potential conflict warning | reviewed limited rules or defer | professional legal validation |
+| Statutory | deferred; no statutory computation | reviewed limited rules or defer | professional legal validation |
 | Billing | price display only, simulated offer | manual pilot billing | billing service |
 | Security | synthetic data, sandbox isolation | minimal single-owner tenant isolation | enterprise controls |
 
-Must-have demo: coherent landing, accessible no-account sample, basic onboarding, source clause/approval, invoice import with validation, receipt and trigger evidence, schedule, deterministic matching/alerts (both missing AND matched displayed), reviewable follow-up, reset, local run instructions. Clerk preferred real integration, timeboxed; cannot fake success. Nice-to-have: filtered exception list, simple commitments, CSV report, compact metrics. No live LLM, bank/Tally integration, autonomous messaging, billing, multi-user org roles or production deployment required.
+Must-have demo: coherent landing, accessible no-account sample, basic onboarding, source clause/approval, invoice import with validation, receipt and trigger evidence, schedule, deterministic matching/alerts (both missing AND matched displayed), reviewable follow-up, reset, local run instructions. Real Clerk is required for acceptance. An unavailable state is a safe fallback and leaves authentication acceptance incomplete. Nice-to-have: filtered exception list, simple commitments, CSV report, compact metrics. No live LLM, bank/Tally integration, autonomous messaging, billing, multi-user org roles or production deployment required.
 
 ## 6. Commercial hypothesis and future pilot
 Offer: assisted contract-to-cash health check plus seven-day trial, proposed ₹999/month, manual pilot payment. No money collected for assignment. Two acquisition assets: personalised direct WhatsApp outreach to owner (CTA book health check; measure qualified replies/demo bookings), accountant referral one-pager (CTA introduce qualified client; measure referrals/demos/paid conversion). No actual messages sent now.

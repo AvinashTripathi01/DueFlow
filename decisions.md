@@ -21,3 +21,7 @@ Version 0.1 | Initialized 2026-12-01. Status: USER-REQUESTED = explicit user ins
 | D015 | PROPOSED | Defer persistence if no secure tenant boundary/time | Do not imply production security; sample-only workspace acceptable with disclosure |
 
 For each new decision record date, ID, status, context, alternatives, choice, consequences, acceptance check, and original evidence reference if available. Genuine AI disagreement: user corrected invoice-first design to contract-first. The ledger is retrospective context; original excerpts must be saved separately as required by the assignment.
+
+## 2026-12-01 · P1, approved scope (supersedes proposed D006–D009, D012, D015)
+
+The accepted M0 review confirms Nordic Yellow throughout, real Clerk acceptance, source-clause coverage approval, session-only financial state and a single Next.js application without SQLite. The only persistent account field is onboarding completion. Omitted clause 7.3 is deliberate simulated extraction error; accounting policy AP-01 explains final-invoice coverage. Full invoice values, independently verified submission and confirmed receipt allocations govern collection. Statutory computation is deferred. See ai-evidence/m0-review.md and tests/reconciliation.test.ts.

@@ -16,8 +16,8 @@ Baseline 2026-12-01. All implementation tasks pending. Tick only after actual ev
 - [ ] P0 Implement Nordic Yellow landing, local lead form, responsive demo CTA.
 - [ ] P0 Implement synthetic contract fixture, approve terms, event evidence, CSV invoice/receipt import preview and validated apply.
 - [ ] P0 Implement pure reconciliation core, schedule, matched/missing visibility, date/amount flags, receipt allocation, reset/as-of, reviewed draft.
-- [ ] P0 Clerk requested: timebox setup/integration (~15 min within M2 or less if remaining time tight). If blocked, preserve public demo and label auth unavailable; no paid spend. Verify actual login/logout/protection when configured.
-- [ ] P0 Minimal onboarding and exception centre; clear mock labels. Simplified statutory warning if feasible; if deferred report it.
+- [ ] P0 Real Clerk required for acceptance: timebox setup/integration (~15 min within M2 or less if remaining time tight). If blocked, preserve public demo and label auth unavailable; no paid spend. Verify actual login/logout/protection when configured.
+- [ ] P0 Minimal onboarding and exception centre; clear mock labels. Statutory computation deferred by approved scope.
 - [ ] P1 Add promise tracking, report export or small chart only after core working. No fake buttons.
 
 ## M3 — Acquisition assets (30 min)
@@ -42,3 +42,10 @@ Total target: 285 minutes, 15-minute contingency within maximum 300 minutes. Act
 - Day 1 limited extraction + human approval; Day 2 CSV import and mapping; Day 3 reconciliation; Day 4 exceptions/drafts/onboarding; Day 5 secure isolation, tests and pilot readiness. Review capacity and cut live extraction if needed.
 - Validate legally applicable rules, data privacy/retention, authorised data handling, real payment intent. No live outreach during assignment. After exercise only, and with permission, test 30-day funnel, support effort and paid conversion.
 - Later integrations, OCR, role management, billing, automated notifications, advanced legal review, analytics. Not promised or built.
+
+### Application sub-milestones within M2
+
+- [x] P1 · Synthetic fixture, approval, atomic CSV import, reconciliation and focused domain tests.
+- [ ] P2 · Nordic Yellow landing and end-to-end public interface.
+- [ ] P3 · Real Clerk, onboarding and isolation. Completion requires configured synthetic identities.
+- [ ] P4 · Build, type check and exercise critical paths; record outstanding access conditions.

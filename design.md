@@ -3,7 +3,7 @@
 Version: 0.1 | 2026-12-01 | Status: baseline design specification, not implemented
 
 ## Direction
-Nordic Yellow is the selected landing-page direction (user preference). Extend the same coherent light theme into the workspace as a proposed default; do not mix the Command Center orange/frosted shell into it without approval. Preserve the source's functional Scandinavian visual language: clear typography, grid structure, strong blue navigation, yellow emphasis, flat surfaces and restrained geometry. Adapt retail-specific imagery, price tags, stock badges and catalog navigation into original contract/receivables UI. Do not copy IKEA logos, layouts or assets; DueFlow has its own wordmark and identity. See `references/nordic-yellow-DESIGN.md` for the unmodified original and `references/command-center-DESIGN.md` for the unselected alternative.
+Nordic Yellow is the selected landing-page direction (user preference). Use the same confirmed light theme throughout the workspace; do not mix the Command Center orange/frosted shell into it without approval. Preserve the source's functional Scandinavian visual language: clear typography, grid structure, strong blue navigation, yellow emphasis, flat surfaces and restrained geometry. Adapt retail-specific imagery, price tags, stock badges and catalog navigation into original contract/receivables UI. Do not copy IKEA logos, layouts or assets; DueFlow has its own wordmark and identity. See `references/nordic-yellow-DESIGN.md` for the unmodified original.
 
 ## Tokens
 | Token | Value | Use |

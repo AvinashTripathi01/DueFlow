@@ -8,8 +8,8 @@ This is a project-local continuity log, not automatic ChatGPT memory and not a s
 - Purpose: Innovista Labs Founder's Office AI Generalist assignment, max 4–5 hours of actual work, due 72 hours from receipt (exact receipt not supplied).
 - Product: DueFlow, contract-aware receivables reconciliation for Faridabad small engineering manufacturers; user requested contract terms corroboration and notification of missing flow records, with matched records displayed too.
 - User explicitly requested Clerk login on landing page and preferred Nordic Yellow design over Command Center (bright/different).
-- Planning docs initialized: design, architecture, PRD, specs, memory, decisions, TODO, README and AGENTS. Two original supplied design sources preserved unchanged under references/.
-- Proposed stack: Next.js/TypeScript, Tailwind, Clerk, deterministic domain logic; optional SQLite only for actual authorised persisted mode. No software or auth currently configured in this pack.
+- Planning docs initialized: design, architecture, PRD, specs, memory, decisions, TODO, README and AGENTS. Inventory corrected at M0: only references/nordic-yellow-DESIGN.md is present.
+- Proposed stack: Next.js/TypeScript, Tailwind, Clerk, deterministic domain logic; no database for the assignment. Only onboarding completion persists per verified identity.
 - Research: prior conversation discussed public sources and competitor hypotheses; exact source findings/date and current product overlap need verification. No real customer conversations, sales, validated willingness to pay, or measured results established.
 - Demo fixture: PO-2026-1042 ₹5 lakh, 20/70/10 milestones, as-of 1 Dec 2026; see specs for exact expected values. No actual records.
 - First task: confirm local desktop AI tool and environment, record actual elapsed time, preserve original excerpts; then implement smallest end-to-end journey.
@@ -21,9 +21,9 @@ See decisions.md for stable IDs. User correction: prior assistant's invoice-cent
 | Item | State | Evidence |
 |---|---|---|
 | Assignment brief reviewed | Done | Supplied assignment PDF, pp. 1–2 |
-| Both design references read | Done | Supplied Markdown files |
+| Supplied design reference | Audited | One Nordic Yellow reference in checkout |
 | Documentation baseline | Created | Files in this folder |
-| Desktop AI tool access | Unknown | Must check |
+| Desktop AI tool access | Confirmed | Local Codex desktop, develop/prototype |
 | Research claims verified for final recommendation | Pending | Research ledger needed |
 | App scaffold/build/tests | Not started | No claims |
 | Clerk integration | Not started | Keys/config and actual verification pending |
@@ -50,3 +50,7 @@ No elapsed working time asserted in this generated pack. Candidate must record r
 - Next smallest action and remaining real time:
 
 Update current state and verification ledger to reflect evidence; keep historical entries intact. Do not store keys, passwords, real customer data, private personal details or unrelated project content here.
+
+### P1 · 1 Dec 2026, 18:14:19–18:19:01 IST (4m 42s)
+
+Approved architecture and fixture corrections applied to README/PRD/specs/design/architecture/decisions/TODO. Added package manifest/lock, TS/Tailwind configuration, .env.example, lib/model.ts, lib/import.ts, lib/reconcile.ts, tests/reconciliation.test.ts and genuine M0 excerpts. npm registry DNS failed inside sandbox, approved registry access succeeded. npm install completed (62 packages). Node 22.22.2, npm 10.9.7, Next 16.4.6, React 19.3.1, Clerk 7.10.11. npm test exit 0; direct node --experimental-strip-types tests/reconciliation.test.ts displayed all 10 named tests passing; tsc --noEmit exit 0. No UI or live Clerk verification yet. Next: public workspace. Earlier assignment time and deadline remain unknown.
