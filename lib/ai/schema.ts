@@ -28,7 +28,4 @@ export const baseText=`Purchase order PO-2026-1042 v1. Contract total INR 500000
 7.1: 20% advance payable within seven days of purchase order acceptance.
 7.2: 70% payable within 30 days of delivery and quality acceptance, subject to submission of invoice.
 7.3: Remaining 10% payable within 45 days of final acceptance.`;
-export const alternateText=`Purchase order PO-2026-2048 v1. Contract total INR 240000.
-7.1: 25% advance payable within 5 days of purchase order acceptance.
-7.2: 60% payable within 21 days of delivery and quality acceptance, subject to submission of invoice.
-7.3: Remaining 15% payable within 40 days of final acceptance.`;
+export {alternateText} from "../alternate.ts";

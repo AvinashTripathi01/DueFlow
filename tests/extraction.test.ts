@@ -4,7 +4,7 @@ import {baseText,alternateText,modelName} from "../lib/ai/schema.ts";
 import {groundProposal,reviewProposal,importProposal} from "../lib/ai/review.ts";
 import {available,boundedText,infer} from "../lib/ai/runtime.ts";
 import {approve,reconcile} from "../lib/reconcile.ts";
-import {applyImport,sampleCsv} from "../lib/import.ts";
+import {applyImport,sampleCsv,sampleCsvForBook} from "../lib/import.ts";
 const example=(alt=false)=>({
  contractId:alt?"PO-2026-2048":"PO-2026-1042",totalInr:alt?240000:500000,version:1,currency:"INR",reviewNotes:[],
  clauses:(alt?alternateText:baseText).split("\n").slice(1).map((line,i)=>({
@@ -53,4 +53,16 @@ test("Unavailable model, malformed JSON, bad schema and size limits fail explici
  }
  await assert.rejects(boundedText(new Response("12345").body,4),/exceeds/);
  await assert.rejects(infer("A".repeat(6001)));assert.equal(modelName,"qwen3:4b");
+});
+
+test("Alternate sample imports are exact-source isolated and never supply original PO records",()=>{
+ const alt=importProposal(alternateText,example(true),false);
+ const inv=sampleCsvForBook(alt,"invoice")!, receipts=sampleCsvForBook(alt,"receipt")!;
+ assert.ok(inv.includes("ALT-INV-B,PO-2026-2048,DEL,144000,2026-12-01,INR"));
+ assert.ok(receipts.includes("ALT-RC-B,PO-2026-2048,DEL,50000,2026-12-02,INR"));
+ assert.ok(!inv.includes("1042")&&!receipts.includes("1042"));
+ const imported=applyImport(applyImport(alt,"invoice",inv),"receipt",receipts);
+ assert.equal(imported.invoices.length,2);assert.equal(imported.receipts.length,2);assert.equal(imported.allocations.length,0);assert.equal(reconcile(imported).unmatched.length,0);
+ assert.equal(sampleCsvForBook({...alt,sourceText:alternateText.replace("21 days","22 days")},"invoice"),null);
+ assert.equal(sampleCsvForBook(importProposal(baseText,example(),true),"invoice"),sampleCsv("invoice"));
 });

@@ -57,7 +57,16 @@ export interface Review {
   note: string;
   asOf: string;
 }
+export interface CounterpartyReview {
+  contractId: string;
+  version: number;
+  supplier: string;
+  buyer: string;
+  source: string;
+  asOf: string;
+}
 export interface Book {
+  counterpartyReview?: CounterpartyReview;
   order:Contract;
   sourceText?:string;
   terms: Term[];

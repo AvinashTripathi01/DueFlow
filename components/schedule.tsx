@@ -13,6 +13,7 @@ import {
 } from "../lib/reconcile";
 import type { BookProps } from "./book-ui";
 import { field } from "./book-ui";
+import Counterparties from "./counterparties";
 type Row = ReturnType<typeof reconcile>["rows"][number];
 function Draft({ book, row }: { book: Book; row: Row }) {
   const [text, setText] = useState(() => draft(book, row.term.id)),
@@ -341,6 +342,7 @@ export default function Schedule({
   );
   return (
     <>
+      {book.order.id!==contract.id && <Counterparties key={book.order.id+":"+book.order.version} book={book} change={change}/>}
       <section className="paper panel">
         <div className="panel-head">
           <h2>Payment schedule</h2>

@@ -5,7 +5,7 @@ import {
   header,
   mappingLabel,
   preview,
-  sampleCsv,
+  sampleCsvForBook,
 } from "../lib/import";
 import type { Kind } from "../lib/import";
 import { contract, paise, rupees, dateLabel } from "../lib/model";
@@ -18,6 +18,7 @@ export default function Records({ book, change }: BookProps) {
     [text, setText] = useState(""),
     [show, setShow] = useState(false),
     [fileError, error] = useState("");
+  const sample = sampleCsvForBook(book,kind);
   const p = show ? preview(book, kind, text) : null;
   const setCsv = (s: string) => {
     setText(s);
@@ -82,18 +83,18 @@ export default function Records({ book, change }: BookProps) {
           />
         </label>
         <div className="actions">
-          <button onClick={() => setCsv(sampleCsv(kind))}>
+          <button disabled={!sample} onClick={() => {if(sample)setCsv(sample);}}>
             Load sample {kind} CSV
           </button>
-          <a
+          {sample && <a
             download={kind + "-sample.csv"}
             href={
               "data:text/csv;charset=utf-8," +
-              encodeURIComponent(sampleCsv(kind))
+              encodeURIComponent(sample)
             }
           >
             Download sample
-          </a>
+          </a>}
           <button
             className="primary"
             disabled={!text.trim()}
@@ -102,6 +103,7 @@ export default function Records({ book, change }: BookProps) {
             Preview import
           </button>
         </div>
+        {!sample && <p className="quiet">No predefined accounting records for this source. Paste or upload your own synthetic CSV using the displayed header.</p>}
         {fileError && <p role="alert">{fileError}</p>}
         {p && (
           <div className="inset">

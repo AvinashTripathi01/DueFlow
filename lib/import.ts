@@ -1,5 +1,6 @@
 import { parse } from "csv-parse/browser/esm/sync";
 import { contract, day, paise, total } from "./model.ts";
+import {isAlternateExample} from "./alternate.ts";
 import type { Book, Invoice } from "./model.ts";
 export type Kind = "invoice" | "receipt";
 export function header(kind: Kind) {
@@ -21,6 +22,19 @@ export function sampleCsv(kind: Kind) {
         ]
       : ["RC-B,PO-2026-1042,,200000,2026-12-11,INR"];
   return [header(kind).join(","), ...body].join("\n");
+}
+// Never synthesize accounting evidence from an arbitrary extracted contract.
+export function sampleCsvForBook(book:Book,kind:Kind):string|null{
+ if(book.order.id===contract.id && book.order.version===contract.version)return sampleCsv(kind);
+ if(!isAlternateExample(book))return null;
+ const rows=kind==="invoice"?[
+  "ALT-INV-A,PO-2026-2048,ADV,60000,2026-11-06,INR",
+  "ALT-INV-B,PO-2026-2048,DEL,144000,2026-12-01,INR",
+ ]:[
+  "ALT-RC-A,PO-2026-2048,ADV,60000,2026-11-06,INR",
+  "ALT-RC-B,PO-2026-2048,DEL,50000,2026-12-02,INR",
+ ];
+ return [header(kind).join(","),...rows].join("\n");
 }
 export function preview(book: Book, kind: Kind, text: string) {
   const records: Invoice[] = [],

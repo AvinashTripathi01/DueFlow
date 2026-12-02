@@ -1,4 +1,5 @@
 import { contract, dateLabel, day, rupees, total, triggers } from "./model.ts";
+import {counterpartiesVerified} from "./counterparties.ts";
 import {assertSourceSchedule} from "./ai/source.ts";
 import type { Book, Evidence, Invoice, Key, Receipt, Term } from "./model.ts";
 
@@ -209,7 +210,7 @@ export function reconcile(book: Book) {
       (e) => e.term === term.id && e.verified && e.date <= book.asOf,
     );
     const flags: string[] = [];
-    if(!book.order.buyer || !book.order.supplier)flags.push("Counterparty identity unverified");
+    if(!counterpartiesVerified(book))flags.push("Counterparty identity unverified");
     const dates: string[] = [];
     for (const trigger of term.triggers) {
       const valid = [
