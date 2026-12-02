@@ -44,3 +44,6 @@ Use normal form controls rather than editable JSON. Preserve the original ground
 
 ### 2026-12-02 · R2C measured decision
 Retain the original extraction prompt: candidate 15/52 vs baseline 45/52 field checks, without latency benefit. CUDA backend installation is a local runtime optimization, not a product dependency or improvement in model accuracy. Preserve original and candidate benchmark evidence. Human review and source validation stay mandatory. Recommended assignment freeze: avoid optional R3+ expansion until mandatory commercial deliverables and remaining actual time are accounted for.
+
+### 2026-12-02 · R3/R4 proposed bounded alternate journey (local acceptance pending)
+Preserve R2 inference configuration. Instead of removing the identity blocker, require explicit reviewer attestation to a separate synthetic reference with buyer/supplier names. Provide distinct accounting CSV and milestone reference examples only for the exact alternate source. No automatic verification, receipt allocation or company authentication. Keep the commercial-deliverable priority and defer broad contract/PDF features.

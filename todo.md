@@ -64,3 +64,7 @@ Total target: 285 minutes, 15-minute contingency within maximum 300 minutes. Act
 - [x] R2C matching CUDA backend installed and real alternate-contract cold/warm browser runs passed.
 - [ ] Preserve raw benchmark JSON and selected original desktop AI evidence (review for credentials); no claim of broad extraction accuracy.
 - [ ] Complete mandatory commercial deliverables before optional R3+ work.
+
+- [x] User-reported R2 technical and documentation local commits 9a34ff2 and f84e71d.
+- [ ] R3/R4 prepared: explicit identity review/withdrawal, exact alternate synthetic accounting examples, complete alternate draft journey; local 31-test target, typecheck/build, alternate/public/review/live AI browser checks pending.
+- [ ] Commercial deliverables and final authentication checks remain essential; no wider grammar or PDF development planned before assignment submission.
