@@ -33,3 +33,14 @@ Use one workspace with clause review, schedule/evidence and records views. Displ
 ### 2026-12-02 · Accepted recovery and local inference scope
 
 Keep the single financial workspace and the simulated demo. Require server authorization at each private operation and a live Clerk development identity. Group issues by affected obligation. Introduce one opt-in, loopback-only model workflow for synthetic contractual text after Stage A verification. The model proposes source-cited fields, the reviewer approves them and software alone calculates money, dates and eligibility. Supersedes the earlier assignment exclusion of live extraction. Cloud inference, OCR, legal automation and model-written communications remain outside the build.
+
+
+### 2026-12-02 · R2A proposed implementation decision (local regression pending)
+For AI-linked schedules, the supported source text must match the PO identity/version, total, clauses, amounts, periods, triggers and invoice submission condition at import, edit and approval. Reject divergence; a new source requires renewed extraction/review. Do not treat arbitrary edits as signed amendments. Keep the deliberately editable simulated fixture separate. Show an explicit source-header correction option, never silently substitute deterministic values for model observations. Preserve recorded model results. No new model or dependency.
+
+### 2026-12-02 · R2B structured review decision (prepared; local acceptance pending)
+Use normal form controls rather than editable JSON. Preserve the original grounded proposal and original warnings separately; label model notes unverified. An explicit reviewer-triggered source correction uses the existing supported deterministic grammar, can restore an omitted clause or replace repeated proposals for that clause, and never silently removes unrelated proposed obligations. Any edit resets reviewer consent. Existing financial approval gates and unsupported-source rejection remain. The new correction browser test deliberately mocks extraction and is not evidence of model accuracy.
+
+
+### 2026-12-02 · R2C measured decision
+Retain the original extraction prompt: candidate 15/52 vs baseline 45/52 field checks, without latency benefit. CUDA backend installation is a local runtime optimization, not a product dependency or improvement in model accuracy. Preserve original and candidate benchmark evidence. Human review and source validation stay mandatory. Recommended assignment freeze: avoid optional R3+ expansion until mandatory commercial deliverables and remaining actual time are accounted for.

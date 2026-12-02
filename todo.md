@@ -49,3 +49,18 @@ Total target: 285 minutes, 15-minute contingency within maximum 300 minutes. Act
 - [x] P2 · Nordic Yellow landing and end-to-end public interface.
 - [x] P3 · Real Clerk, onboarding and isolation. Completion requires configured synthetic identities.
 - [ ] P4 · Build, type check and exercise critical paths; record outstanding access conditions.
+
+
+### R1/R2 recovery checkpoints
+- [x] R1 user-reported unit/typecheck/build and configured public, AI and Clerk browser journeys passed.
+- [x] R2A source integrity patch and export hotfix verified with 22 automated tests, typecheck/build and subsequent public, mocked review and live AI browser journeys.
+- [ ] Confirm actual remaining assignment time, finish commercial deliverables, genuine AI evidence and recording before optional feature expansion.
+- [x] R2A export hotfix, 22/22 user-reported automated tests, typecheck and build passed.
+- [x] R2A/R2B post-change public, mocked structured-review and live AI browser regressions passed.
+- [ ] Repeat configured Clerk and separate missing-configuration checks on final build; report natural expiry as unverified if not exercised.
+- [x] R2B structured review: 26 automated tests, typecheck/build and three browser suites passed locally.
+
+- [x] R2C benchmark original vs candidate; reject candidate after measured accuracy regression.
+- [x] R2C matching CUDA backend installed and real alternate-contract cold/warm browser runs passed.
+- [ ] Preserve raw benchmark JSON and selected original desktop AI evidence (review for credentials); no claim of broad extraction accuracy.
+- [ ] Complete mandatory commercial deliverables before optional R3+ work.

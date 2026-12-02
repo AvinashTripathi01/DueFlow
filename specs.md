@@ -73,3 +73,10 @@ UTF-8 comma-separated with header. Example invoice columns: invoice_id,contract_
 | T17 security | No credentials in tracked files, logs, fixtures, exports; no real contacts; local loopback |
 
 Tests are targets, not completed work. Record commands/results in memory.md and validation evidence. If a test cannot run, record blocker and scope affected. Do not market unverified functionality.
+
+
+## R2A acceptance supplement
+For the restricted live-AI path, exact source identity, version, amount basis, complete clause coverage, payment amount, calendar-day offset, required triggers and invoice submission must agree at import and approval. A divergent term edit is rejected without mutating the book. A source amendment must be reviewed as a new source rather than silently changing the approved contract. Reordered equivalent trigger lists are accepted; edits still invalidate coverage. Source-header correction is explicitly reviewer-triggered and does not alter raw inference evidence. The simulated fixture keeps its existing review/edit semantics. Regression: `tests/source-integrity.test.ts` (4 new cases); local full verification pending.
+
+### R2B structured extraction review (local verification pending)
+Expose identifier, version, currency, explicit total, clause citation, exact quotation, percentage, explicit amount, calendar period, trigger selection and invoice-submission condition in normal labelled controls. Preserve the grounded model observation read-only. Show source-linked corrections only after the complete supported source passes deterministic parsing. Restore omissions explicitly, leave unrelated extras visible until the reviewer removes them, and reset consent on all proposal changes. Source validation and subsequent clause approval remain mandatory. Verify invalid edits block import and clear consent; test omitted clause restoration, incorrect header and term corrections, observation immutability and responsive layout with mocked extraction, separately from live-model evaluation.

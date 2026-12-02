@@ -15,3 +15,7 @@ The protected application uses a dedicated Clerk development instance. Verify th
 - Independently derive invoice match, contractual timing, remaining balance and blockers. Check source and obligation capacity on each receipt allocation. Retain original accounting dates and timestamp corrections with the evaluation date and review reason. Drafts are editable, reviewed and copy-only.
 - Shared UI uses one reconciliation function; the public and authenticated modes share no mutable stores. Financial information lives only in browser component memory. A changed identity/session receives fresh initial state.
 - Defer legal determinations, real uploads and enterprise tenancy. The five-day pilot will require a separate privacy, persistence and security review before using any customer records.
+
+
+## R2A source integrity (supersedes earlier live-extraction deferral)
+Optional live extraction uses local Ollama Qwen3:4B through a bounded loopback endpoint and Zod validation. `lib/ai/source.ts` defines the narrow accepted source grammar and shared deterministic schedule derivation; `lib/ai/review.ts` checks the model proposal against that source. `saveTerm` and `approve` enforce the same source consistency for imported contracts. The simulated fixture remains separately editable for teaching. Explicit source-header correction is labelled deterministic and requires a reviewer action. No broader contract formats or amendments are supported by this change. Local full regression pending.
