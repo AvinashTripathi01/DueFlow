@@ -13,7 +13,7 @@ export default function Terms({
     <section className="panel paper">
       <div className="panel-head">
         <div>
-          <p className="kicker">Simulated extraction</p>
+          <p className="kicker">{book.sourceText?"Local AI proposal · human review":"Simulated extraction"}</p>
           <h2>Verify clause coverage</h2>
         </div>
         <span className="badge">{book.checked.length} / 3 verified</span>
@@ -22,7 +22,9 @@ export default function Terms({
         Read each original clause alongside its proposed obligation. Restore any
         omission, then confirm the complete schedule.
       </p>
-      {contract.clauses.map((c, i) => {
+      {book.sourceText&&<p className="quiet">Source-linked terms must match the reviewed contract. To change contractual wording or a payment condition, return to Local extraction with the updated source. Accounting corrections belong in the records workflow.</p>}
+      {book.sourceText&&<details><summary>Original synthetic contract text</summary><pre style={{whiteSpace:"pre-wrap"}}>{book.sourceText}</pre></details>}
+      {book.order.clauses.map((c, i) => {
         const term = book.terms.find((t) => t.id === c.id);
         return (
           <div className="clause" key={c.id}>
@@ -163,7 +165,7 @@ export default function Terms({
         <button
           className="primary"
           disabled={
-            book.approved || book.checked.length !== contract.clauses.length
+            book.approved || book.checked.length !== book.order.clauses.length
           }
           onClick={() => {
             if (change(approve, "All clauses approved.")) onApproved();

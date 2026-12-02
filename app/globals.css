@@ -838,3 +838,12 @@ details[open] > summary {
   max-width: 100%;
   margin: auto;
 }
+
+.tabs { flex-wrap:wrap }
+
+/* Structured local AI review: inputs and source remain readable at narrow widths. */
+.extraction-clause { margin: 18px 0; padding: 14px; min-width: 0; }
+.extraction-clause legend { font-weight: 700; color: var(--blue); }
+.source-clause { margin: 12px 0; overflow-wrap: anywhere; }
+.source-clause blockquote { margin: 8px 0; border-left: 3px solid var(--yellow); padding-left: 12px; }
+.extraction-observation { max-width: 100%; max-height: 320px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; }

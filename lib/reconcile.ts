@@ -1,9 +1,10 @@
 import { contract, dateLabel, day, rupees, total, triggers } from "./model.ts";
+import {assertSourceSchedule} from "./ai/source.ts";
 import type { Book, Evidence, Invoice, Key, Receipt, Term } from "./model.ts";
 
 export function saveTerm(book: Book, term: Term): Book {
   if (
-    !contract.clauses.some((c) => c.id === term.id) ||
+    !book.order.clauses.some((c) => c.id === term.id) ||
     !Number.isSafeInteger(term.amount) ||
     term.amount <= 0 ||
     !Number.isSafeInteger(term.days) ||
@@ -21,7 +22,7 @@ export function saveTerm(book: Book, term: Term): Book {
   if (committed > term.amount)
     throw Error("Existing confirmed receipts exceed the proposed obligation.");
   const prior = book.terms.find((t) => t.id === term.id);
-  return {
+  const next:Book = {
     ...book,
     approved: false,
     checked: book.checked.filter((id) => id !== term.id),
@@ -40,16 +41,19 @@ export function saveTerm(book: Book, term: Term): Book {
       },
     ],
   };
+  assertSourceSchedule(next);
+  return next;
 }
 export function approve(book: Book): Book {
-  for (const c of contract.clauses) {
+  assertSourceSchedule(book);
+  for (const c of book.order.clauses) {
     if (
       !book.checked.includes(c.id) ||
       book.terms.filter((t) => t.id === c.id).length !== 1
     )
       throw Error("Verify coverage of each source clause first.");
   }
-  if (total(book.terms.map((t) => t.amount)) !== contract.total)
+  if (total(book.terms.map((t) => t.amount)) !== book.order.total)
     throw Error("Reviewed obligations must reconcile to the order total.");
   return {
     ...book,
@@ -57,17 +61,17 @@ export function approve(book: Book): Book {
     reviews: [
       ...book.reviews,
       {
-        target: contract.id,
+        target: book.order.id,
         before: "In review",
         after: "Approved",
-        note: "All payment clauses verified against v1",
+        note: "All payment clauses verified against v"+book.order.version,
         asOf: book.asOf,
       },
     ],
   };
 }
 export function linkedTerm(book: Book, invoice: Invoice) {
-  return invoice.contract === contract.id
+  return invoice.contract === book.order.id
     ? Object.hasOwn(book.invoiceLinks, invoice.id)
       ? book.invoiceLinks[invoice.id]
       : invoice.target
@@ -160,7 +164,7 @@ export function allocate(
     !book.approved ||
     !term ||
     !receipt ||
-    receipt.contract !== contract.id ||
+    receipt.contract !== book.order.id ||
     day(receipt.date) > day(book.asOf)
   )
     throw Error(
@@ -198,13 +202,14 @@ export function reconcile(book: Book) {
   const unmatched = book.invoices.filter(
     (i) => !book.terms.some((t) => t.id === linkedTerm(book, i)),
   );
-  const rows = contract.clauses.flatMap((clause) => {
+  const rows = book.order.clauses.flatMap((clause) => {
     const term = book.terms.find((t) => t.id === clause.id);
     if (!term) return [];
     const events = book.evidence.filter(
       (e) => e.term === term.id && e.verified && e.date <= book.asOf,
     );
     const flags: string[] = [];
+    if(!book.order.buyer || !book.order.supplier)flags.push("Counterparty identity unverified");
     const dates: string[] = [];
     for (const trigger of term.triggers) {
       const valid = [
@@ -254,7 +259,7 @@ export function reconcile(book: Book) {
     if (
       unallocated.some(
         (r) =>
-          r.contract === contract.id &&
+          r.contract === book.order.id &&
           (!book.terms.some((t) => t.id === r.target) || r.target === term.id),
       )
     )
@@ -323,5 +328,5 @@ export function draft(book: Book, key: Key) {
     throw Error(
       "Resolve review items and verify a past due balance before drafting.",
     );
-  return `Hello ${contract.buyer}, our records show ${rupees(row.balance)} outstanding under ${contract.id}, clause ${row.clause.section}, due ${dateLabel(row.due)}. Could you confirm payment status? Thank you, ${contract.supplier}.`;
+  return `Hello ${book.order.buyer}, our records show ${rupees(row.balance)} outstanding under ${book.order.id}, clause ${row.clause.section}, due ${dateLabel(row.due)}. Could you confirm payment status? Thank you, ${book.order.supplier}.`;
 }

@@ -165,7 +165,7 @@ export default function Records({ book, change }: BookProps) {
                   ))}
               </div>
               {available > 0 &&
-                (r.contract !== contract.id ? (
+                (r.contract !== book.order.id ? (
                   <p>
                     Contract identity unresolved. Review the source before
                     linking.
@@ -232,7 +232,7 @@ export default function Records({ book, change }: BookProps) {
             {r.date ? dateLabel(r.date) : "missing"} · {r.contract}
             {book.terms.some((t) => t.id === linkedTerm(book, r)) ? (
               <p>Linked to {linkedTerm(book, r)}</p>
-            ) : r.contract === contract.id ? (
+            ) : r.contract === book.order.id ? (
               <form
                 className="form-row"
                 onSubmit={(e) => {

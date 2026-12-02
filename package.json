@@ -8,8 +8,13 @@
     "build": "next build --webpack",
     "start": "next start --hostname 127.0.0.1",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "node --experimental-strip-types tests/reconciliation.test.ts",
-    "test:browser": "node validation/public-journey.mjs"
+    "test": "node --experimental-strip-types tests/reconciliation.test.ts && node --experimental-strip-types tests/extraction.test.ts && node --experimental-strip-types tests/source-integrity.test.ts && node --experimental-strip-types tests/review-corrections.test.ts",
+    "test:browser": "node validation/public-journey.mjs",
+    "test:clerk": "node --env-file=.env.local validation/clerk-journey.mjs",
+    "test:no-auth": "node validation/no-auth.mjs",
+    "evaluate:ai": "node --experimental-strip-types validation/evaluate-ai.mjs",
+    "test:ai-browser": "node validation/local-ai-journey.mjs",
+    "test:review-browser": "node validation/review-corrections-journey.mjs"
   },
   "engines": {
     "node": ">=22.18.0"
@@ -19,7 +24,8 @@
     "csv-parse": "^6.1.0",
     "next": "16.4.6",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@clerk/testing": "2.3.10",

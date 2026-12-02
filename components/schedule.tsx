@@ -72,7 +72,7 @@ function Detail({ book, change, row }: { row: Row } & BookProps) {
         </h3>
         <blockquote>{row.clause.text}</blockquote>
         <p>
-          <b>Source</b> · {contract.id} v1
+          <b>Source</b> · {book.order.id} v{book.order.version}
         </p>
         <p>
           <b>Clock</b> · {t.days} calendar days after{" "}

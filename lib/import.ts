@@ -89,7 +89,7 @@ export function applyImport(book: Book, kind: Kind, text: string): Book {
     : { ...book, receipts: [...book.receipts, ...p.records] };
 }
 export function mappingLabel(book: Book, kind: Kind, r: Invoice) {
-  if (r.contract !== contract.id || !book.terms.some((t) => t.id === r.target))
+  if (r.contract !== book.order.id || !book.terms.some((t) => t.id === r.target))
     return kind === "invoice" ? "Unmatched invoice" : "Unallocated receipt";
   return kind === "invoice"
     ? "Link to " + r.target

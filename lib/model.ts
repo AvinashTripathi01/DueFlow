@@ -58,6 +58,8 @@ export interface Review {
   asOf: string;
 }
 export interface Book {
+  order:Contract;
+  sourceText?:string;
   terms: Term[];
   approved: boolean;
   checked: Key[];
@@ -121,6 +123,7 @@ export const sampleTerms: readonly Term[] = [
   },
 ];
 const sample: Book = {
+  order:contract,
   asOf: "2026-12-01",
   approved: false,
   checked: [],

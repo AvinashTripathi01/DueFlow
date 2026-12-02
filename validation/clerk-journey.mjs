@@ -113,16 +113,29 @@ try {
   assert.equal(users.length,1);
   const {data:sessions}=await backend.sessions.getSessionList({userId:users[0].id,status:"active"});
   assert.equal(sessions.length,1);
+  const statusUrl=new URL("/app/session-status",origin);
+  assert.equal((await page.request.get(statusUrl.href)).status(),200);
   if(process.env.DUEFLOW_TEST_EXPIRY==="1"){
     const expiry=Date.now()+310000;
     await backend.sessions.updateSession(sessions[0].id,{expireAt:new Date(expiry)});
     console.log("Waiting for natural expiry of the generated test session.");
     await new Promise(resolve=>setTimeout(resolve,expiry-Date.now()+2500));
   }else await backend.sessions.revokeSession(sessions[0].id);
-  await page.goto(new URL("/app/onboarding", origin).href);
+  const response=await page.request.get(statusUrl.href,{maxRedirects:0});
+  assert.equal(response.status(),401);
+  stage="private page denies expired or revoked session";
+  const restricted=await page.request.get(new URL("/app/onboarding",origin).href,{maxRedirects:0});
+  assert.ok([303,307,308].includes(restricted.status()));
+  assert.match(restricted.headers().location,/sign-in/);
+  if(process.env.DUEFLOW_TEST_EXPIRY==="1"){
+    assert.notEqual((await backend.sessions.getSession(sessions[0].id)).status,"active");
+    console.log("PASS natural session expiry and direct server-side denial");
+  }
+  await page.goto(new URL("/app/onboarding", origin).href,{waitUntil:"domcontentloaded"});
   await page.waitForURL((u) => u.pathname.startsWith("/sign-in"));
   console.log("PASS invalidated session denied private onboarding; logout and cross-identity switching exercised");
-} catch {
+} catch(e) {
+  console.error("Failure type:",e.name,"browser connected:",browser.isConnected(),"page closed:",page.isClosed());
   // Never include provider URLs, generated passwords, codes, cookies or field values in test output.
   console.error(
     "FAIL at",
@@ -142,7 +155,7 @@ try {
         )
         .filter(Boolean)
         .slice(0, 16),
-    ),
+    ).catch(()=>["page unavailable"]),
   );
   process.exitCode = 1;
 } finally {

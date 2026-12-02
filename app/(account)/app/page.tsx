@@ -9,6 +9,7 @@ export default async function Page() {
       key={account.sessionId}
       owner={account.userId}
       session={account.sessionId}
+      expiresAt={account.expiresAt}
     />
   );
 }

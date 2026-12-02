@@ -3,6 +3,7 @@ import { useState } from "react";
 import { contract, dateLabel, day, rupees, startBook } from "../lib/model";
 import { reconcile } from "../lib/reconcile";
 import type { Book } from "../lib/model";
+import Extraction from "./extraction";
 import Terms from "./terms";
 import Records from "./records";
 import Schedule from "./schedule";
@@ -10,6 +11,7 @@ const sections = [
   "Clause review",
   "Payment schedule",
   "Records & import",
+  "Local extraction",
 ] as const;
 type Section = (typeof sections)[number];
 export default function Workspace({
@@ -45,10 +47,10 @@ export default function Workspace({
             </p>
             <h1>Order reconciliation</h1>
             <p>
-              {contract.supplier} <span aria-hidden="true">→</span>{" "}
-              {contract.buyer}
+              {book.order.supplier || "Supplier unspecified"} <span aria-hidden="true">→</span>{" "}
+              {book.order.buyer || "Buyer unspecified"}
             </p>
-            <span className="mono">{contract.id} · v1</span>
+            <span className="mono">{book.order.id} · v{book.order.version}</span>
           </div>
           <div>
             <label>
@@ -86,7 +88,7 @@ export default function Workspace({
         </div>
         <div className="metrics">
           {[
-            ["Contract value", rupees(contract.total)],
+            ["Contract value", rupees(book.order.total)],
             [
               "Allocated receipts",
               book.approved ? rupees(r.received) : "Awaiting approval",
@@ -135,7 +137,7 @@ export default function Workspace({
               toReview={() => select("Clause review")}
               toRecords={() => select("Records & import")}
             />
-          ) : (
+          ) : section==="Local extraction" ? <Extraction change={change} onReady={()=>select("Clause review")}/> : (
             <Records book={book} change={change} />
           )}
         </div>
