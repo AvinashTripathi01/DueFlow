@@ -33,3 +33,10 @@ test-results/
 
 *.tsbuildinfo
 next-env.d.ts
+
+# Private keys and submission artifacts
+*.pem
+*.key
+*.zip
+*.mp4
+*.mkv

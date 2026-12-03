@@ -16,7 +16,7 @@ npm run build
 npm run start -- --port 3160
 ```
 
-Open `http://127.0.0.1:3160/demo` for the independent simulated workflow. The optional Local extraction tab calls Ollama on loopback with the installed `qwen3:4b` model. It supports only the documented explicit PO header and three numbered milestones. All model proposals require source verification and clause approval. No scanned PDF/OCR, live integrations or real customer data. Financial edits are session-only. Alternate contract counterparties are unverified by default; R3/R4 adds explicit reviewer-attested synthetic identity references and isolated accounting examples. Local R3/R4 acceptance is pending.
+Open `http://127.0.0.1:3160/demo` for the independent simulated workflow. The optional Local extraction tab calls Ollama on loopback with the installed `qwen3:4b` model. It supports only the documented explicit PO header and three numbered milestones. All model proposals require source verification and clause approval. No scanned PDF/OCR, live integrations or real customer data. Financial edits are session-only. Alternate contract counterparties are unverified by default; R3/R4 adds explicit reviewer-attested synthetic identity references and isolated accounting examples. Local R3/R4 acceptance passed.
 
 For configured Clerk development accounts use the local, ignored `.env.local` containing `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY`. Never share the values. Missing configuration must not block the public demo. With the production server running, set `DUEFLOW_URL=http://127.0.0.1:3160` and run `npm run test:browser`, `npm run test:ai-browser` and, with a configured development instance, `npm run test:clerk`. The AI browser test uses real local inference; the unit tests validate logic, not model accuracy. The missing-auth check requires a separate server without Clerk credentials. Preserve `validation/model-results.json` before any new model evaluation, which overwrites it.
 
@@ -28,5 +28,20 @@ Create research/, acquisition/, ai-evidence/, validation/ and submission/ as wor
 ### Structured AI review (R2B)
 After live local extraction, compare the labelled proposed fields with the explicit source clauses. The source-header and per-clause correction controls are deterministic reviewer actions, not model inference. They are available only for supported source wording; unsupported contracts remain blocked. Original grounded model observations remain read-only. Reconfirm before importing, then verify and approve each clause. `npm run test:review-browser` uses a deliberately mocked imperfect extraction response and tests the correction UI; `npm run test:ai-browser` separately exercises genuine local inference.
 
-### Alternate contract accounting journey (R3/R4, prepared)
+### Alternate contract accounting journey (R3/R4, verified)
 After approving the exact alternate example PO-2026-2048, open Payment schedule, review the separate fictional identity reference and confirm the parties. Set the evaluation date to 2 December 2026 and enter the four displayed milestone/submission references using the evidence forms. Records & import offers separate alternate invoices and receipts; preview, import and allocate them explicitly. Expected delivery balance is ₹94,000 (due 1 December), total remaining ₹1,30,000. Withdrawal blocks routine drafts without changing balances. Other contract sources get no fabricated sample accounting rows. This is reviewer attestation, not company authentication or independently verified documents. `npm run test:alternate-browser` mocks extraction to isolate this workflow; live AI regression is separate.
+
+
+## Final technical acceptance
+
+- 31/31 automated tests passed.
+- All five browser regression suites passed.
+- TypeScript and production build passed.
+- Genuine local Qwen3:4B extraction verified.
+- Missing-authentication route checks passed on an archived revision.
+- Alternate accounting browser tests use mocked extraction.
+
+See validation/final-acceptance-draft.md for detailed evidence.
+
+DueFlow remains a synthetic assignment prototype,
+not a production-ready financial service.
